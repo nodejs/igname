@@ -114,7 +114,7 @@ jobs:
         with:
           persist-credentials: false
       - run: test/fetch-suite.sh
-      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-qemu-action@v4
         with:
           platforms: s390x
       - name: Build and test
