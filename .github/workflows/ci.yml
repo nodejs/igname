@@ -40,7 +40,7 @@ jobs:
           - name: Windows x64 (MSVC)
             os: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - name: Fetch the YAML test suite
@@ -66,7 +66,7 @@ jobs:
     name: Linux x64 (ASan + UBSan)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - run: test/fetch-suite.sh
@@ -85,7 +85,7 @@ jobs:
       SIMDUTF_VERSION: 7.7.0
       FAST_FLOAT_VERSION: 8.3.2
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - run: test/fetch-suite.sh
@@ -110,7 +110,7 @@ jobs:
     name: Linux s390x (big-endian, emulated)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - run: test/fetch-suite.sh
@@ -140,7 +140,7 @@ jobs:
         # igname_fuzz_emit: sequences of emitter API calls.
         target: [igname_fuzz, igname_fuzz_emit]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - run: test/fetch-suite.sh
