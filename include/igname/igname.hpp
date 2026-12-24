@@ -84,7 +84,7 @@
 
 #define IGNAME_VERSION_MAJOR 0  // x-release-please-major
 #define IGNAME_VERSION_MINOR 1  // x-release-please-minor
-#define IGNAME_VERSION_PATCH 0  // x-release-please-patch
+#define IGNAME_VERSION_PATCH 1  // x-release-please-patch
 
 namespace igname {
 
