@@ -35,6 +35,6 @@ jobs:
         run: |
           archive="$RUNNER_TEMP/igname-header-only-${TAG}.tar.gz"
           tar --sort=name --owner=0 --group=0 --numeric-owner \
-            --mtime="$(git log -1 --format=%cI)" -I 'gzip -n' \
+            --mtime="$(git -C "igname-$TAG" log -1 --format=%cI)" -I 'gzip -n' \
             -cf "$archive" --exclude=.git "igname-$TAG"
-          gh release upload "$TAG" "$archive"
+          gh release upload --repo "$GITHUB_REPOSITORY" "$TAG" "$archive"
