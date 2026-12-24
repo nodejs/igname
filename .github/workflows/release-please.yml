@@ -15,3 +15,26 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc  # v5.0.4
+        id: release
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: steps.release.outputs.release_created == 'true'
+        with:
+          ref: ${{ steps.release.outputs.tag_name }}
+          path: igname-${{ steps.release.outputs.tag_name }}
+          sparse-checkout: |
+            /include/
+            /LICENSE
+            /igname.gyp
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Upload header-only release artifact
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          archive="$RUNNER_TEMP/igname-header-only-${TAG}.tar.gz"
+          tar --sort=name --owner=0 --group=0 --numeric-owner \
+            --mtime="$(git log -1 --format=%cI)" -I 'gzip -n' \
+            -cf "$archive" --exclude=.git "igname-$TAG"
+          gh release upload "$TAG" "$archive"
